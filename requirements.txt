@@ -1,0 +1,16 @@
+Django>=5.0,<6.1
+djangorestframework>=3.15
+djangorestframework-simplejwt>=5.3
+django-cors-headers>=4.3
+django-filter>=24.2
+Pillow>=10.3
+python-dotenv>=1.0
+dj-database-url>=2.1
+drf-spectacular>=0.27
+# PostgreSQL driver (required for production)
+# psycopg[binary]>=3.1
+# For Redis caching / Channels:
+redis>=5.0
+channels>=4.0
+daphne>=4.1
+uvicorn>=0.30

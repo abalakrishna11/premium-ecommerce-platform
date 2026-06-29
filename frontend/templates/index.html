@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>LUXE — Maison of Timeless Luxury</title>
+  <meta name="description" content="LUXE — an atelier of watches, jewelry, leather and fragrance. Discover limited-edition pieces crafted for the discerning." />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="LUXE — Maison of Timeless Luxury" />
+  <meta property="og:description" content="Limited-edition watches, jewelry, leather & fragrance." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Tailwind via CDN (build step optional; works great for SPA) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            noir:    '#0a0a0a',
+            onyx:    '#121212',
+            charcoal:'#1c1c1c',
+            gold:    '#c9a24b',
+            'gold-light':'#e6c878',
+            'gold-dark':'#9a7b2e',
+            platinum:'#d6d6d6',
+            diamond: '#f7f5f0',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            sans:    ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            glow: '0 0 40px -10px rgba(201,162,75,0.45)',
+            luxe: '0 20px 60px -20px rgba(0,0,0,0.8)',
+          },
+          backdropBlur: { xs: '2px' },
+        }
+      }
+    }
+  </script>
+
+  <!-- Luxury typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- 3D + animation libs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <link rel="stylesheet" href="/static/css/styles.css?v=5" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0a'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%23c9a24b' font-family='serif'>L</text></svg>" />
+</head>
+<body class="bg-noir text-diamond font-sans antialiased min-h-screen flex flex-col">
+  <!-- Page loader -->
+  <div id="loader" class="fixed inset-0 z-[100] bg-noir flex items-center justify-center">
+    <div class="text-center">
+      <div class="font-display text-5xl text-gold tracking-[0.3em] animate-pulse">LUXE</div>
+      <div class="mt-4 h-px w-32 mx-auto bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+      <div class="mt-3 text-xs tracking-[0.4em] text-platinum/60">MAISON OF LUXURY</div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toasts" class="fixed top-6 right-6 z-[90] flex flex-col gap-3 w-80 max-w-[calc(100vw-3rem)]"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+    <nav class="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between h-20">
+        <!-- mobile menu -->
+        <button id="menu-toggle" class="lg:hidden text-diamond hover:text-gold transition" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+
+        <!-- desktop nav left -->
+        <div class="hidden lg:flex items-center gap-8 text-xs tracking-[0.2em] uppercase">
+          <a href="/shop" data-link class="nav-link">Shop</a>
+          <a href="/categories" data-link class="nav-link">Categories</a>
+          <a href="/collections" data-link class="nav-link">Collections</a>
+          <a href="/brands" data-link class="nav-link">Brands</a>
+        </div>
+
+        <!-- logo -->
+        <a href="/" data-link class="absolute left-1/2 -translate-x-1/2 group">
+          <span class="font-display text-3xl sm:text-4xl tracking-[0.25em] text-diamond group-hover:text-gold transition-colors">LUXE</span>
+        </a>
+
+        <!-- right actions -->
+        <div class="flex items-center gap-3 sm:gap-5">
+          <button id="search-btn" class="icon-btn" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M21 21l-5-5m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </button>
+          <a href="/wishlist" data-link class="icon-btn relative" aria-label="Wishlist">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <span id="wishlist-badge" class="hidden badge">0</span>
+          </a>
+          <button id="cart-btn" class="icon-btn relative" aria-label="Cart">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span id="cart-badge" class="hidden badge">0</span>
+          </button>
+          <div id="auth-area" class="hidden sm:inline-flex items-center relative">
+            <button id="auth-btn" class="flex items-center gap-2 text-sm tracking-wide text-diamond hover:text-gold transition-colors cursor-pointer"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- mega menu (categories) -->
+      <div id="mega-menu" class="hidden lg:block absolute left-0 right-0 top-full origin-top">
+        <div class="mx-auto max-w-[1400px] px-6 lg:px-10 py-8">
+          <div id="mega-content" class="grid grid-cols-4 gap-8"></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- mobile drawer -->
+  <div id="mobile-menu" class="fixed inset-0 z-[60] hidden">
+    <div id="mobile-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <aside class="absolute left-0 top-0 h-full w-80 max-w-[85vw] bg-onyx border-r border-gold/20 p-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-8">
+        <span class="font-display text-2xl text-gold tracking-widest">LUXE</span>
+        <button id="menu-close" class="icon-btn"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <nav id="mobile-nav" class="flex flex-col gap-1 text-sm tracking-widest uppercase"></nav>
+    </aside>
+  </div>
+
+  <!-- search overlay -->
+  <div id="search-overlay" class="fixed inset-0 z-[70] hidden">
+    <div id="search-backdrop" class="absolute inset-0 bg-noir/90 backdrop-blur-md"></div>
+    <div class="relative mx-auto max-w-2xl pt-32 px-6">
+      <input id="search-input" type="text" placeholder="Search the maison…" autocomplete="off"
+        class="w-full bg-transparent border-b border-gold/40 focus:border-gold text-2xl font-display text-diamond placeholder-platinum/40 outline-none pb-3" />
+      <div id="search-results" class="mt-6 space-y-3 max-h-[60vh] overflow-y-auto"></div>
+      <div class="mt-4 flex items-center justify-between text-xs text-platinum/50">
+        <span>Press <kbd class="px-2 py-0.5 border border-platinum/30 rounded">Esc</kbd> to close</span>
+        <button id="search-close" class="icon-btn"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- cart drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-[70] hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-onyx border-l border-gold/20 flex flex-col">
+      <div class="flex items-center justify-between p-6 border-b border-gold/15">
+        <h3 class="font-display text-2xl text-diamond">Your Cart</h3>
+        <button id="cart-close" class="icon-btn"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+      <div id="cart-footer" class="p-6 border-t border-gold/15 space-y-4"></div>
+    </aside>
+  </div>
+
+  <!-- ===== MAIN APP MOUNT ===== -->
+  <main id="app" class="flex-1 pt-20"></main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="mt-auto border-t border-gold/15 bg-onyx/60 backdrop-blur">
+    <div class="mx-auto max-w-[1400px] px-6 lg:px-10 py-14">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-10">
+        <div class="col-span-2 md:col-span-1">
+          <div class="font-display text-3xl tracking-[0.25em] text-diamond">LUXE</div>
+          <p class="mt-4 text-sm text-platinum/60 leading-relaxed">A maison of timeless luxury — crafting objects of desire since the atelier's founding.</p>
+          <div class="mt-5 flex gap-3">
+            <a href="#" class="social-link" aria-label="Instagram">IG</a>
+            <a href="#" class="social-link" aria-label="Pinterest">PN</a>
+            <a href="#" class="social-link" aria-label="X">X</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-heading">Maison</h4>
+          <ul class="footer-list">
+            <li><a href="/about" data-link>About</a></li>
+            <li><a href="/collections" data-link>Collections</a></li>
+            <li><a href="/brands" data-link>Brands</a></li>
+            <li><a href="/blog" data-link>Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Service</h4>
+          <ul class="footer-list">
+            <li><a href="/contact" data-link>Contact</a></li>
+            <li><a href="/faq" data-link>FAQ</a></li>
+            <li><a href="/shipping" data-link>Shipping</a></li>
+            <li><a href="/returns" data-link>Returns</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Legal</h4>
+          <ul class="footer-list">
+            <li><a href="/privacy" data-link>Privacy Policy</a></li>
+            <li><a href="/terms" data-link>Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-platinum/40">
+        <span>© <span id="year"></span> LUXE Maison. All rights reserved.</span>
+        <span class="tracking-widest">CRAFTED WITH PRECISION</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- modal root -->
+  <div id="modal-root"></div>
+
+  <!-- ===== APP SCRIPT (module) ===== -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/components.js?v=5"></script>
+  <script src="/static/js/pages.js?v=5"></script>
+  <script src="/static/js/router.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
